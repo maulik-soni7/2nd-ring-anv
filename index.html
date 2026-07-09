@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2nd Month Ring Ceremony Anniversary — For Urmi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum-deep:   #2b0f1e;
+    --plum:        #3d1730;
+    --blush:       #f0b8cc;
+    --blush-soft:  #f7d7e2;
+    --ivory:       #faf3ef;
+    --gold:        #c9986f;
+    --line: rgba(240,184,204,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Inter', sans-serif;
+    background: radial-gradient(ellipse at 50% 0%, var(--plum) 0%, var(--plum-deep) 75%);
+    color:var(--ivory);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  h1,h2,.display{ font-family:'Cormorant Garamond', serif; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; }
+  }
+
+  /* ---------------- IMPACT TEXT ---------------- */
+  #impact{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:#000;
+    position:fixed;
+    inset:0;
+    z-index:80;
+    padding:24px;
+  }
+  #impact.fading{
+    animation: impactFadeOut 400ms ease forwards;
+  }
+  @keyframes impactFadeOut{
+    to{ opacity:0; }
+  }
+  .impact-text{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(48px, 16vw, 140px);
+    color: var(--ivory, #f5efe8);
+    line-height:1.05;
+    opacity:0;
+    transform:scale(0.9);
+  }
+  .impact-text.show{
+    animation: impactIn 700ms ease forwards;
+  }
+  @keyframes impactIn{
+    to{ opacity:1; transform:scale(1); }
+  }
+  .impact-subtext{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:22px;
+    color: var(--ivory, #f5efe8);
+    line-height:1.3;
+    margin-top:18px;
+    opacity:0;
+    transform:scale(0.9);
+  }
+  .impact-subtext.show{
+    animation: impactIn 700ms ease forwards;
+    animation-delay:200ms;
+  }
+
+  /* ---------------- BECAUSE SCREEN ---------------- */
+  #because{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background: var(--ivory, #f5efe8);
+    position:fixed;
+    inset:0;
+    z-index:79;
+    padding:24px;
+    display:none;
+  }
+  #because.fading{
+    animation: impactFadeOut 400ms ease forwards;
+  }
+  .because-text{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:700;
+    font-size:clamp(48px, 16vw, 140px);
+    color:#000;
+    line-height:1.05;
+    opacity:0;
+    transform:scale(0.9);
+  }
+  .because-text.show{
+    animation: becauseIn 1400ms cubic-bezier(.22,.85,.32,1) forwards;
+  }
+  @keyframes becauseIn{
+    0%{ opacity:0; transform: translate(-55vw, -45vh) scale(0.7); }
+    42%{ opacity:1; transform: translate(0,0) scale(1); }
+    58%{ opacity:1; transform: translateY(-22px) scale(1.02); }
+    72%{ opacity:1; transform: translateY(10px) scale(0.99); }
+    86%{ opacity:1; transform: translateY(-5px) scale(1.005); }
+    100%{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  /* ---------------- COUNTDOWN ---------------- */
+  #countdown{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .countdown-eyebrow{
+    font-size:12px; letter-spacing:5px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:28px;
+  }
+  .countdown-number{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(90px, 28vw, 160px);
+    font-weight:600;
+    color:var(--ivory);
+    line-height:1;
+    opacity:0;
+    transform:scale(0.6);
+  }
+  .countdown-number.pop{
+    animation: countPop 900ms ease forwards;
+  }
+  @keyframes countPop{
+    0%{ opacity:0; transform:scale(0.6); }
+    30%{ opacity:1; transform:scale(1.08); }
+    55%{ transform:scale(1); }
+    100%{ opacity:0; transform:scale(1.15); }
+  }
+  .crackers-layer{
+    position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden;
+  }
+  .cracker{
+    position:absolute; top:50%; left:50%;
+    width:6px; height:6px; border-radius:50%;
+    opacity:0;
+  }
+  .cracker.go{
+    animation: crackerBurst 1100ms ease-out forwards;
+  }
+  @keyframes crackerBurst{
+    0%{ opacity:1; transform: translate(-50%,-50%) translate(0,0) scale(1); }
+    100%{ opacity:0; transform: translate(-50%,-50%) translate(var(--dx), var(--dy)) scale(0.4); }
+  }
+
+  /* ---------------- GATE ---------------- */
+  #gate{
+    display:none;
+    min-height:100svh;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 32px 20px;
+    position:relative;
+  }
+  #gate.visible{ display:flex; }
+  .particles{ position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .particle{
+    position:absolute; border-radius:50%;
+    background: var(--blush);
+    opacity:0.5;
+    animation: drift ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0) scale(1); opacity:0.25; }
+    50%{ transform:translateY(-22px) scale(1.15); opacity:0.7; }
+  }
+
+  .eyebrow{
+    font-size:12px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold); margin-bottom:20px;
+  }
+  .gate-title{
+    font-size:clamp(28px, 7vw, 46px);
+    font-weight:600;
+    line-height:1.3;
+    max-width:600px;
+    color:var(--ivory);
+  }
+  .gate-sub{
+    margin-top:14px;
+    font-size:15px;
+    color:var(--blush-soft);
+    font-style:italic;
+    opacity:0.85;
+    max-width:420px;
+  }
+
+  /* signature element: wax-seal button */
+  .seal-wrap{ margin-top:54px; }
+  #sealBtn{
+    background:none; border:none; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; gap:16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .seal{
+    width:78px; height:78px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold), #9c6a45 70%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 1px var(--line), 0 14px 30px rgba(0,0,0,0.4);
+    animation: breathe 3s ease-in-out infinite;
+    position:relative;
+  }
+  .seal svg{ width:34px; height:34px; }
+  @keyframes breathe{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.06); }
+  }
+  .seal.cracking{ animation: crackShake 0.4s ease; }
+  @keyframes crackShake{
+    0%{ transform:scale(1) rotate(0);}
+    30%{ transform:scale(1.15) rotate(-4deg);}
+    60%{ transform:scale(0.9) rotate(3deg);}
+    100%{ transform:scale(0) rotate(0deg); opacity:0;}
+  }
+  .click-label{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--blush-soft);
+    border-bottom:1px solid var(--line);
+    padding-bottom:5px;
+  }
+  #sealBtn:hover .seal{ box-shadow: 0 0 0 1px var(--blush), 0 16px 34px rgba(0,0,0,0.45); }
+  #sealBtn:focus-visible{ outline:2px solid var(--blush); outline-offset:6px; border-radius:50%; }
+
+  #gate.visible{ animation: gateFadeIn 700ms ease forwards; }
+  @keyframes gateFadeIn{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* ---------------- TRANSITION FLASH ---------------- */
+  #flash{
+    position:fixed; inset:0; background:var(--blush-soft);
+    opacity:0; pointer-events:none; z-index:60;
+    transition: opacity 0.28s ease;
+  }
+
+  /* ---------------- REVEAL ---------------- */
+  #reveal{
+    display:none;
+    min-height:100svh;
+    padding: 72px 20px 64px;
+    position:relative;
+  }
+  .hearts-layer{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:5; }
+  .heart{
+    position:absolute; top:-30px; color:var(--blush);
+    animation: fall linear forwards; opacity:0.9;
+  }
+  @keyframes fall{
+    to{ transform: translateY(112vh) rotate(300deg); opacity:0; }
+  }
+
+  .wrap{ max-width:640px; margin:0 auto; position:relative; z-index:2; }
+
+  .badge{
+    display:inline-block;
+    border:1px solid var(--line);
+    color:var(--blush-soft);
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    padding:7px 16px; border-radius:30px; margin-bottom:24px;
+  }
+  .headline{
+    font-size:clamp(28px, 6vw, 44px);
+    font-weight:600;
+    line-height:1.25;
+    color:var(--ivory);
+  }
+  .headline em{ font-style:normal; color:var(--blush); }
+  .rule{ width:52px; height:1px; background:var(--line); margin:26px 0 34px; }
+
+  .letter{
+    text-align:left;
+    background: rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:30px 26px;
+    font-size:17px;
+    line-height:1.85;
+    color:var(--ivory);
+  }
+  .letter p{ margin-bottom:16px; }
+  .letter p:last-of-type{ margin-bottom:0; }
+  .signoff{
+    margin-top:20px;
+    text-align:right;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--blush);
+    font-size:19px;
+  }
+
+  /* timeline */
+  .timeline{ margin-top:64px; }
+  .timeline-title{
+    font-size:22px; text-align:center; margin-bottom:30px; color:var(--ivory);
+  }
+  .t-item{
+    display:grid;
+    grid-template-columns: 78px 1px 1fr;
+    column-gap:18px;
+    margin-bottom:28px;
+    text-align:left;
+  }
+  .t-date{
+    color:var(--gold); font-size:12px; letter-spacing:0.5px;
+    text-transform:uppercase; padding-top:2px;
+  }
+  .t-line{ background:var(--line); }
+  .t-text{ font-size:15.5px; line-height:1.65; color:var(--ivory); padding-bottom:2px; }
+  .t-text b{ color:var(--blush); font-weight:600; }
+
+  /* closing */
+  .closing{ margin-top:70px; text-align:center; }
+  .closing .big{
+    font-size:clamp(22px, 4.5vw, 30px);
+    color:var(--blush);
+    line-height:1.4;
+  }
+  .closing .from{
+    margin-top:14px; font-style:italic; color:var(--blush-soft); font-size:14px;
+  }
+
+  @media (min-width:640px){
+    .letter{ padding:38px 40px; }
+    #reveal{ padding-top:96px; }
+  }
+
+  ::selection{ background:var(--blush); color:var(--plum-deep); }
+</style>
+</head>
+<body>
+
+<div id="flash"></div>
+
+<!-- SCREEN -1: IMPACT TEXT -->
+<section id="impact">
+  <div class="impact-text" id="impactText">aavu kevu!!??</div>
+  <div class="impact-subtext" id="impactSubtext">Mane kem click karva kidhu?? Aavu kevu??</div>
+</section>
+
+<!-- SCREEN -0.5: BECAUSE -->
+<section id="because">
+  <div class="because-text" id="becauseText">Because...</div>
+</section>
+
+<!-- SCREEN 0: THE COUNTDOWN -->
+<section id="countdown">
+  <div class="crackers-layer" id="crackersLayer"></div>
+  <p class="countdown-eyebrow">get ready...</p>
+  <div class="countdown-number" id="countNumber">3</div>
+</section>
+
+<!-- SCREEN 1: THE GATE -->
+<section id="gate">
+  <div class="particles" id="particles"></div>
+
+  <div class="eyebrow">a small thing, made for you</div>
+  <h1 class="gate-title">Before your day goes any further —<br>there's something waiting for you here.</h1>
+
+  <div class="seal-wrap">
+    <button id="sealBtn" aria-label="Open your surprise">
+      <span class="seal" id="sealShape">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21s-8-4.9-8-11.2C4 6.6 6.6 4 9.6 4c1.5 0 2.9.7 3.8 1.9.9-1.2 2.3-1.9 3.8-1.9 3 0 5.6 2.6 5.6 5.8 0 6.3-8 11.2-8 11.2z"
+                stroke="#faf3ef" stroke-width="1.5" fill="none"/>
+        </svg>
+      </span>
+      <span class="click-label">Click Heart</span>
+    </button>
+  </div>
+</section>
+
+<!-- SCREEN 2: THE SURPRISE -->
+<section id="reveal">
+  <div class="hearts-layer" id="heartsLayer"></div>
+
+  <div class="wrap">
+    <span class="badge">2 Months of Us</span>
+    <h2 class="headline">Happy 2nd Month Anniversary, <em>Urmi</em></h2>
+    <div class="rule"></div>
+
+    <div class="letter">
+      <p>Two months ago today, on May 10th, your hands were shaking a little when we exchanged those rings and it remains one of the happiest moments of my life.</p>
+      <p>I still remember the warm smiles of our families and just how stunning you looked. But most of all, I can't forget your beautiful hairstyle with "Maulik" woven into it, and that heart-stealing smile of yours that I loved so much. Sliding that ring onto your finger made everything feel so real, beautiful, and absolutely perfect.</p>
+      <p>Since that day, it's been a beautiful journey of getting to know each other better, sharing late-night talks, sending countless reels, and realizing how perfectly we fit into each other's lives.</p>
+      <p>I wanted to make this page just for you, to celebrate our two months together. It's a small reminder of how special you are to me and how excited I am for our future.</p>
+      <p class="signoff">— Maulik</p>
+    </div>
+
+    <div class="timeline">
+      <h3 class="timeline-title">A Few Milestones So Far</h3>
+
+      <div class="t-item">
+        <div class="t-date">10th May</div>
+        <div class="t-line"></div>
+        <div class="t-text"><b>The Ring Ceremony.</b> The day we exchanged rings, surrounded by family, and took our first official step together.</div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">Month 1</div>
+        <div class="t-line"></div>
+        <div class="t-text"><b>Building Our Connection.</b> Sharing daily stories, understanding each other's routines, and growing closer every day.</div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">Month 2</div>
+        <div class="t-line"></div>
+        <div class="t-text"><b>Creating Memories.</b> Learning all the little things that make each other smile and planning our journey ahead.</div>
+      </div>
+
+      <div class="t-item">
+        <div class="t-date">Today</div>
+        <div class="t-line"></div>
+        <div class="t-text"><b>Two Months Down.</b> Celebrating us today, still happily choosing you, and looking forward to all the months to come. 🥂</div>
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="big">Here's to every month after this one, Urmi.</div>
+      <div class="from">Happy 2nd Month Anniversary. — Maulik</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const impact = document.getElementById('impact');
+  const impactText = document.getElementById('impactText');
+  const impactSubtext = document.getElementById('impactSubtext');
+  const because = document.getElementById('because');
+  const becauseText = document.getElementById('becauseText');
+  const countdown = document.getElementById('countdown');
+  const countNumber = document.getElementById('countNumber');
+  const crackersLayer = document.getElementById('crackersLayer');
+  const gateEl = document.getElementById('gate');
+
+  function runBecauseScreen(callback){
+    because.style.display = 'flex';
+    if(prefersReducedMotion){
+      becauseText.style.opacity = '1';
+      becauseText.style.transform = 'scale(1)';
+    } else {
+      requestAnimationFrame(() => becauseText.classList.add('show'));
+      becauseText.addEventListener('animationend', () => {
+        becauseText.style.opacity = '1';
+        becauseText.style.transform = 'none';
+      }, { once: true });
+    }
+    setTimeout(() => {
+      because.classList.add('fading');
+      setTimeout(() => {
+        because.style.display = 'none';
+        callback();
+      }, 400);
+    }, 3000);
+  }
+
+  function runImpactScreen(callback){
+    if(prefersReducedMotion){
+      impactText.style.opacity = '1';
+      impactText.style.transform = 'scale(1)';
+      impactSubtext.style.opacity = '1';
+      impactSubtext.style.transform = 'scale(1)';
+    } else {
+      requestAnimationFrame(() => {
+        impactText.classList.add('show');
+        impactSubtext.classList.add('show');
+      });
+    }
+    setTimeout(() => {
+      impact.classList.add('fading');
+      setTimeout(() => {
+        impact.style.display = 'none';
+        callback();
+      }, 400);
+    }, 5000);
+  }
+
+  function fireCrackers(){
+    const colors = ['#f0b8cc', '#c9986f', '#f7d7e2', '#faf3ef'];
+    for(let i=0; i<40; i++){
+      const c = document.createElement('div');
+      c.className = 'cracker';
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 120 + Math.random() * 220;
+      c.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+      c.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDelay = (Math.random() * 80) + 'ms';
+      crackersLayer.appendChild(c);
+      requestAnimationFrame(() => c.classList.add('go'));
+    }
+  }
+
+  function showGate(){
+    countdown.style.display = 'none';
+    gateEl.classList.add('visible');
+  }
+
+  function runCountdown(){
+    if(prefersReducedMotion){
+      countdown.style.display = 'none';
+      gateEl.classList.add('visible');
+      return;
+    }
+    const sequence = [3, 2, 1];
+    let i = 0;
+    function step(){
+      if(i >= sequence.length){
+        fireCrackers();
+        setTimeout(showGate, 1200);
+        return;
+      }
+      countNumber.textContent = sequence[i];
+      countNumber.classList.remove('pop');
+      void countNumber.offsetWidth; // restart animation
+      countNumber.classList.add('pop');
+      i++;
+      setTimeout(step, 900);
+    }
+    step();
+  }
+
+  runImpactScreen(() => runBecauseScreen(runCountdown));
+
+  // ambient particles on the gate
+  const particlesEl = document.getElementById('particles');
+  for(let i=0;i<26;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const size = 2 + Math.random()*3;
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.left = Math.random()*100+'%';
+    p.style.top = Math.random()*100+'%';
+    p.style.animationDuration = (3+Math.random()*3)+'s';
+    p.style.animationDelay = (Math.random()*3)+'s';
+    particlesEl.appendChild(p);
+  }
+
+  const gate = document.getElementById('gate');
+  const reveal = document.getElementById('reveal');
+  const flash = document.getElementById('flash');
+  const sealBtn = document.getElementById('sealBtn');
+  const sealShape = document.getElementById('sealShape');
+  const heartsLayer = document.getElementById('heartsLayer');
+
+  function spawnHearts(){
+    const glyphs = ['♥','♡'];
+    for(let i=0;i<22;i++){
+      const h = document.createElement('div');
+      h.className='heart';
+      h.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      h.style.left = Math.random()*100+'%';
+      h.style.fontSize = (13+Math.random()*15)+'px';
+      h.style.animationDuration = (4+Math.random()*4)+'s';
+      h.style.animationDelay = (Math.random()*2.2)+'s';
+      heartsLayer.appendChild(h);
+    }
+  }
+
+  let opened = false;
+  sealBtn.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    sealShape.classList.add('cracking');
+    setTimeout(() => {
+      flash.style.opacity = '1';
+    }, 260);
+    setTimeout(() => {
+      gate.style.display = 'none';
+      reveal.style.display = 'block';
+      spawnHearts();
+      flash.style.opacity = '0';
+      window.scrollTo(0,0);
+    }, 520);
+  });
+</script>
+</body>
+</html>
